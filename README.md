@@ -130,7 +130,7 @@ What to change:
 - **`--plugins a b`**: repeat the flag for each plugin, as in `--plugins a --plugins b`. A `plugins` array in a config file is unchanged.
 - **`--append-git-log`, `--append-git-tag`**: attach a value starting with a dash with `=`, as in `--append-git-log=--first-parent`.
 - **Short flags**: `-v`, `-i`, `-h`, and `-V` are gone; use `--latest-version`, `--issue-url`, `--help`, and `--version`.
-- **`--sort-commits`**: an unsupported value is now an error, rather than sorting by relevance.
+- **`--sort-commits`**: an unsupported value, on the command line or as `sortCommits` in a config file, is now an error, rather than sorting by relevance.
 - **Unexpected arguments**: an argument that is neither an option nor an option's value, like the `foo` in `auto-changelog foo`, is now an error; v2 ignored it.
 - **Files outside the repository**: in-repo config, or a symlink in the repository, can no longer lead `auto-changelog` to read or write a file outside it ([Security](#security-and-untrusted-repositories)); pass such a path on the command line instead.
 

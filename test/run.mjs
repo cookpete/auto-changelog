@@ -965,6 +965,26 @@ test('getOptions: accepts every supported --sort-commits', async (t) => {
 	t.deepEqual(options.map((o) => o.sortCommits), choices);
 });
 
+test('getOptions: rejects an unsupported sortCommits from config', async (t) => {
+	function withConfig(sortCommits) {
+		return getOptions(['', ''], {
+			...deps,
+			readJson: (file) => (file === 'package.json' ? { 'auto-changelog': { sortCommits } } : null),
+		});
+	}
+	const cases = [['nope', '"nope"'], [null, 'null'], [['date'], '["date"]']];
+	const messages = await Promise.all(cases.map(([sortCommits]) => withConfig(sortCommits).then(
+		() => null,
+		(error) => error.message,
+	)));
+	t.deepEqual(
+		messages,
+		cases.map(([, got]) => `\`sortCommits\` must be one of relevance, date, date-desc, subject, subject-desc; got \`${got}\``),
+		'each unsupported value is an error',
+	);
+	t.equal((await withConfig('date')).sortCommits, 'date', 'a supported value from config is kept');
+});
+
 test('getOptions: --append-git-log and --append-git-tag take a dash-leading value attached with =', async (t) => {
 	const options = await getOptions(['', '', '--append-git-log=--first-parent --no-merges', '--append-git-tag=--merged'], deps);
 	t.equal(options.appendGitLog, '--first-parent --no-merges');

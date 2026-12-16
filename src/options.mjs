@@ -186,6 +186,13 @@ function assertReleaseLimit({ releaseLimit }) {
 	}
 }
 
+// `--sort-commits` is checked as it is parsed; this also catches a value from config.
+function assertSortCommits({ sortCommits }) {
+	if (!SORT_COMMITS_CHOICES.includes(sortCommits)) {
+		throw new RangeError(`\`sortCommits\` must be one of ${SORT_COMMITS_CHOICES.join(', ')}; got \`${JSON.stringify(sortCommits)}\``);
+	}
+}
+
 function describeConfig({
 	dotOptions,
 	configFile,
@@ -537,6 +544,7 @@ async function getOptions(argv, overrides) {
 		options.stripTagPrefix ??= true;
 	}
 	assertReleaseLimit(options);
+	assertSortCommits(options);
 	const remote = await fR(options);
 	const latestVersion = await getLatestVersion(options, fE, readJSON);
 	return {
