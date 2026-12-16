@@ -131,6 +131,7 @@ What to change:
 - **`--append-git-log`, `--append-git-tag`**: attach a value starting with a dash with `=`, as in `--append-git-log=--first-parent`.
 - **Short flags**: `-v`, `-i`, `-h`, and `-V` are gone; use `--latest-version`, `--issue-url`, `--help`, and `--version`.
 - **`--sort-commits`**: an unsupported value, on the command line or as `sortCommits` in a config file, is now an error, rather than sorting by relevance.
+- **Command-line-only options in config**: `config`, `help`, `unsafeConfig`, and `version` in `.auto-changelog` or the `package.json` `auto-changelog` key are now an error, rather than ignored; pass `--config` or `--unsafe-config` on the command line instead.
 - **Unexpected arguments**: an argument that is neither an option nor an option's value, like the `foo` in `auto-changelog foo`, is now an error; v2 ignored it.
 - **Files outside the repository**: in-repo config, or a symlink in the repository, can no longer lead `auto-changelog` to read or write a file outside it ([Security](#security-and-untrusted-repositories)); pass such a path on the command line instead.
 
@@ -227,6 +228,8 @@ You can also store config options in an `.auto-changelog` file in your project r
 
 Note that any options set in `package.json` will take precedence over any set in `.auto-changelog`.
 
+Each must be a JSON object, and options that only apply on the command line (`config`, `help`, `unsafeConfig`, `version`) are an error in any of them.
+
 #### Sharing configuration
 
 To share options between projects, put them in a JSON file and point `extends` at it, either by a path relative to the config that sets it, or by a path inside a package, resolved the way `require` would:
@@ -244,7 +247,6 @@ You can also pass `--extends` on the command line, where a relative path is reso
 - Options set directly take precedence over extended ones (and `--extends` replaces any `extends` set in config, like every other option).
 - `replaceText` maps are combined: your patterns are added to the extended ones, a pattern with the same key replaces the extended one, and a pattern set to `null` removes the extended one.
 - An extended config is only ever read as JSON (never run as code), must resolve to a `.json` file inside the repository (including its `node_modules`), and is held to the same [security rules](#security-and-untrusted-repositories) as in-repo config.
-- A config that uses `extends`, or is extended, can't set options that only apply on the command line (`config`, `unsafeConfig`, `help`, `version`).
 
 #### Security and untrusted repositories
 

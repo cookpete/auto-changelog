@@ -767,18 +767,35 @@ test('getOptions: --unsafe-config honors unsafe options from in-repo config', as
 	t.equal(options.appendGitLog, '--output=anywhere');
 });
 
-test('getOptions: unsafeConfig in in-repo config does not honor unsafe options', async (t) => {
-	function readJson(file) {
-		return file === '.auto-changelog'
-			? { unsafeConfig: true, handlebarsSetup: 'setup.js' }
-			: null;
+test('getOptions: in-repo config can not set options that only apply on the command line', async (t) => {
+	function inRepo(file, config) {
+		return getOptions(['', ''], {
+			...deps,
+			readJson: (f) => (f === file ? config : null),
+		}).then(() => null, (error) => error.message);
 	}
-	try {
-		await getOptions(['', ''], { readJson });
-		t.fail('should throw');
-	} catch (error) {
-		t.match(error.message, /^Refusing to run: in-repo config sets unsafe options: "handlebarsSetup" loads code/);
-	}
+	const messages = await Promise.all([
+		inRepo('.auto-changelog', { unsafeConfig: true, handlebarsSetup: 'setup.js' }),
+		inRepo('.auto-changelog', { unsafeConfig: false }),
+		inRepo('.auto-changelog', { unsafeConfig: true, template: '../outside/x.hbs' }),
+		inRepo('package.json', { 'auto-changelog': { unsafeConfig: true, handlebarsSetup: 'setup.js' } }),
+		inRepo('package.json', { 'auto-changelog': { config: 'other', help: true, version: true } }),
+		inRepo('package.json', { 'auto-changelog': 'a string' }),
+		inRepo('package.json', { 'auto-changelog': ['an', 'array'] }),
+		inRepo('.auto-changelog', 7),
+		inRepo('.auto-changelog', true),
+	]);
+	t.deepEqual(messages, [
+		'.auto-changelog sets `unsafeConfig`, which only apply on the command line',
+		'.auto-changelog sets `unsafeConfig`, which only apply on the command line',
+		'.auto-changelog sets `unsafeConfig`, which only apply on the command line',
+		'the package.json "auto-changelog" key sets `unsafeConfig`, which only apply on the command line',
+		'the package.json "auto-changelog" key sets `config`, `help`, `version`, which only apply on the command line',
+		'the package.json "auto-changelog" key must be a JSON object',
+		'the package.json "auto-changelog" key must be a JSON object',
+		'.auto-changelog must be a JSON object',
+		'.auto-changelog must be a JSON object',
+	], 'each is an error, before any unsafe option or outside file is used');
 });
 
 async function withPlugins(fn) {

@@ -51,8 +51,8 @@ test('resolveConfig: without `extends`, a `null` replaceText pattern throws', as
 	await rejects(t, resolveConfig({ replaceText: { a: null } }, process.cwd(), []), /sets `a` to `null`, but no extended config defines that pattern/, 'nothing to remove');
 });
 
-test('resolveConfig: without `extends`, does not check for command-line-only options', async (t) => {
-	t.deepEqual(await resolveConfig({ config: 'x' }, process.cwd(), [[{ config: 'x' }, 'file']]), { config: 'x' });
+test('resolveConfig: without `extends`, still rejects command-line-only options', async (t) => {
+	await rejects(t, resolveConfig({ config: 'x' }, process.cwd(), [[{ config: 'x' }, 'file']]), /^file sets `config`, which only apply on the command line$/, 'in the config');
 });
 
 test('resolveConfig: extends a relative path, with the extending config taking precedence', async (t) => {

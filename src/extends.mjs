@@ -104,13 +104,16 @@ async function applyExtends(config, context) {
 }
 
 async function resolveConfig(config, fromDir, sources) {
-	if (config.extends === undefined) {
-		return mergeConfigs({}, config);
-	}
 	for (const [source, name] of sources) {
 		if (source) {
+			if (!isPlainObject(source)) {
+				throw new TypeError(`${name} must be a JSON object`);
+			}
 			assertNoCliOnly(source, name);
 		}
+	}
+	if (config.extends === undefined) {
+		return mergeConfigs({}, config);
 	}
 	const context = {
 		fromDir,
