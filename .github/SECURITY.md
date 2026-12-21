@@ -4,4 +4,4 @@ Please file a private vulnerability report via GitHub, or email [@ljharb](https:
 
 ## Incident Response Plan
 
-Please see our [Incident Response Plan](./INCIDENT_RESPONSE_PLAN.md).
+Please see our [Incident Response Plan](https://github.com/ljharb/.github/blob/main/INCIDENT_RESPONSE_PLAN.md).
