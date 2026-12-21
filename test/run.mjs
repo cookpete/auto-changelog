@@ -470,7 +470,7 @@ test('run: command line options override options from package.json', async (t) =
 				output: 'should-not-be-this.md',
 			},
 		}),
-		writeFile(output, log) {
+		writeFile(output) {
 			t.equal(output, 'should-be-this.md');
 		},
 	});
@@ -498,7 +498,7 @@ test('run: command line options override options from .auto-changelog', async (t
 		readJson(path) {
 			return path === '.auto-changelog' ? { output: 'should-not-be-this.md' } : null;
 		},
-		writeFile(output, log) {
+		writeFile(output) {
 			t.equal(output, 'should-be-this.md');
 		},
 	});
