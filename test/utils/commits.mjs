@@ -1,5 +1,5 @@
 import { randomBytes } from 'crypto';
-import { parseCommit, MESSAGE_SEPARATOR } from '../../src/commits.mjs';
+import { parseCommit, MESSAGE_SEPARATOR } from '../../src/parse-commits.mjs';
 import { getRemote } from '../../src/remote.mjs';
 
 const DEFAULT_REMOTE = getRemote('https://github.com/user/repo');

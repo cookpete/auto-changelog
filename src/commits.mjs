@@ -3,7 +3,6 @@ import {
 	COMMIT_SEPARATOR,
 	MESSAGE_SEPARATOR,
 	parseCommits,
-	parseCommit,
 } from './parse-commits.mjs';
 import { logVerbose } from './utils.mjs';
 
@@ -30,8 +29,5 @@ async function fetchCommits(diff, options, overrides = {}) {
 }
 
 export {
-	COMMIT_SEPARATOR,
-	MESSAGE_SEPARATOR,
 	fetchCommits,
-	parseCommit,
 };

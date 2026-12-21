@@ -388,9 +388,8 @@ async function getOptions(argv, overrides) {
 				type: 'boolean',
 				description: 'strip the tag prefix from release titles (default: on for a detected monorepo package)',
 			},
-			// `allowNegative` gives `--no-autodetect-monorepo-disabled` for free, and only puts a value in
-			// `values` when one of the two spellings was actually passed - so in-repo config still wins by
-			// default, which the two separate commander declarations existed to achieve.
+			// Like every boolean, this also takes `--no-autodetect-monorepo-disabled`, and only has a value
+			// when one of the two spellings was actually passed, so in-repo config still wins by default.
 			'autodetect-monorepo-disabled': {
 				group: 'Releases',
 				type: 'boolean',

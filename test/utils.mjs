@@ -1,7 +1,7 @@
 import test from 'tape';
+import cmd from '../src/cmd.mjs';
 import {
 	updateLog,
-	cmd,
 	niceDate,
 	isLink,
 	readFile,
@@ -11,7 +11,6 @@ import {
 } from '../src/utils.mjs';
 
 test('updateLog: doesn\'t error', (t) => {
-	updateLog('Test', false);
 	updateLog('Test');
 	t.pass('did not error');
 	t.end();

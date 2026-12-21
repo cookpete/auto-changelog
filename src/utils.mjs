@@ -1,6 +1,5 @@
 import readline from 'readline';
 import fs from 'fs';
-import cmd from './cmd.mjs';
 
 const MONTH_NAMES = [
 	'January',
@@ -19,10 +18,10 @@ const MONTH_NAMES = [
 
 // Every function reaching outside the process takes a trailing overrides object, so
 // callers - tests above all - can substitute a collaborator without patching the module.
-const DEPENDENCIES = { cmd, fs };
+const DEPENDENCIES = { fs };
 
-function updateLog(string, clearLine = true) {
-	if (clearLine && process.stderr.isTTY) {
+function updateLog(string) {
+	if (process.stderr.isTTY) {
 		readline.clearLine(process.stderr);
 		readline.cursorTo(process.stderr, 0);
 	}
@@ -132,7 +131,6 @@ export {
 	logLeftOutReleases,
 	logLeftOutCommit,
 	formatBytes,
-	cmd,
 	niceDate,
 	isLink,
 	isURL,
