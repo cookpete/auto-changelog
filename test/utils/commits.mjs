@@ -4,7 +4,8 @@ import { getRemote } from '../../src/remote.mjs';
 
 const DEFAULT_REMOTE = getRemote('https://github.com/user/repo');
 
-function generateCommit(data, options = {}, remote = DEFAULT_REMOTE) {
+// `options` holds the remote's URL builders as well as any parsing options, as `parseCommit` takes them.
+function generateCommit(data, options = DEFAULT_REMOTE) {
 	const {
 		message,
 		hash = randomBytes(20).toString('hex'),
@@ -16,13 +17,13 @@ function generateCommit(data, options = {}, remote = DEFAULT_REMOTE) {
 	const email = 'email@example.com';
 	const string = `${[hash, ...parents].join(' ')}\n${date}\n${author}\n${email}\n${message}\n${MESSAGE_SEPARATOR}\n`;
 	return {
-		...parseCommit(string, remote, options),
+		...parseCommit(string, options),
 		...extra,
 	};
 }
 
-function generateCommits(array, options, remote) {
-	return array.map((data) => generateCommit(data, options, remote));
+function generateCommits(array, options) {
+	return array.map((data) => generateCommit(data, options));
 }
 
 export {

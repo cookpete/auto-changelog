@@ -120,11 +120,11 @@ test('readFile: rejects when the file cannot be read', async (t) => {
 	);
 });
 
-test('writeFile: reads file', async (t) => {
+test('writeFile: writes file', async (t) => {
 	t.equal(await writeFile(null, null, { fs: { writeFile: (path, data, cb) => cb(null, 'abc') } }), 'abc');
 });
 
-test('fileExists: reads file', async (t) => {
+test('fileExists: is true when the file is accessible', async (t) => {
 	t.equal(await fileExists(null, { fs: { access: (path, cb) => cb(null) } }), true);
 });
 

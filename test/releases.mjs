@@ -366,7 +366,7 @@ test('parseReleases: lists a pull request merged more than once only once', asyn
 	t.deepEqual(release.merges.map(({ id, message }) => `${id} ${message}`), ['5 Fix a thing', '6 Add another thing']);
 	t.deepEqual(release.commits, [], 'and the repeats are not listed as commits');
 
-	const unlinked = { 'v1.0.0': generateCommits(['Fix a thing (#5)', 'Fix a thing (#5)'], {}, remotes.null) };
+	const unlinked = { 'v1.0.0': generateCommits(['Fix a thing (#5)', 'Fix a thing (#5)'], remotes.null) };
 	const [noRemote] = await parseReleases(tags, { commitLimit: false, ...remotes.null }, null, commitsFrom(unlinked));
 	t.deepEqual(noRemote.merges.map(({ id, href }) => [id, href]), [['5', null]], 'without links, by number');
 });
@@ -378,13 +378,13 @@ test('parseReleases: only a merge with the same number and title is a repeat', a
 		'v1.0.0': generateCommits([
 			'Handle empty input (#12)',
 			'Merge branch \'feat\' into \'main\'\n\nAdd dark mode\n\nSee merge request o/r!12',
-		], {}, gitlab),
+		], gitlab),
 	};
 	const [release] = await parseReleases(tags, { commitLimit: false, ...gitlab }, null, commitsFrom(map));
 	t.deepEqual(release.merges.map(({ message }) => message).sort(), ['Add dark mode', 'Handle empty input'], 'a GitLab issue number and a merge request number');
 
 	const custom = { mergePattern: '^Feature: ([a-z]+)' };
-	const customMap = { 'v1.0.0': generateCommits(['Feature: alpha', 'Feature: beta'], {}, { ...remotes.github, ...custom }) };
+	const customMap = { 'v1.0.0': generateCommits(['Feature: alpha', 'Feature: beta'], { ...remotes.github, ...custom }) };
 	const customOptions = { commitLimit: false, ...custom, ...remotes.github };
 	const [customRelease] = await parseReleases(tags, customOptions, null, commitsFrom(customMap));
 	t.equal(customRelease.merges.length, 2, 'a custom merge pattern without a number');
