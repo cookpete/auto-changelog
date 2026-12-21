@@ -87,7 +87,7 @@ Handlebars.registerHelper('matches', function (val, pattern, options) {
 
 async function getTemplate(template) {
 	if (isURL(template)) {
-		return await fetchText(template);
+		return fetchText(template);
 	}
 	if (await fileExists(template)) {
 		return readFile(template);
