@@ -233,7 +233,7 @@ Each must be a JSON object, and options that only apply on the command line (`co
 
 #### Sharing configuration
 
-To share options between projects, put them in a JSON file and point `extends` at it, either by a path relative to the config that sets it, or by a path inside a package, resolved the way `require` would:
+To share options between projects, put them in a JSON file and point `extends` at it, either by a path relative to the config that sets it (starting with `./` or `../`, like `./shared.json`), or by a path inside a package; either is resolved the way `require` would:
 
 ```js
 {
@@ -263,7 +263,7 @@ These options can never come from in-repo config, because no value is safe - pas
 
 These options _are_ honored from in-repo config, but a value that would do one of the unsafe things above is rejected:
 
-- `remote`/`--remote` is used in a git command, so a value containing whitespace (which would inject extra git arguments) is rejected; ordinary remote names like `upstream` are fine.
+- `remote`/`--remote` is used in a git command, so a value containing whitespace (which would inject extra git arguments), or any character other than letters, digits, `_`, `.`, `/`, and `-`, is rejected; ordinary remote names like `upstream` are fine.
 - `output`/`--output` is a write path, so an absolute path or one containing `..` (which could write outside the repository) is rejected; ordinary in-repo paths like `HISTORY.md` are fine.
 - `--append-git-log` and `--append-git-tag` are appended to the git commands, so a value containing `--output` (which would write to an arbitrary file) is rejected; ordinary arguments like `--first-parent` are fine.
 
@@ -273,7 +273,7 @@ In every case, "rejected" means `auto-changelog` stops with an error - it never 
 
 #### Tag prefixes
 
-Use `--tag-prefix [prefix]` if you prefix your version tags with a certain string:
+Use `--tag-prefix <prefix>` if you prefix your version tags with a certain string:
 
 ```bash
 # When all versions are tagged like my-package/1.2.3
@@ -315,7 +315,7 @@ Autodetection is controlled by `--autodetect-monorepo-disabled`, which defaults 
 
 #### Tag patterns
 
-By default, `auto-changelog` looks for valid semver tags to build a list of releases. If you are using another format (or want to include all tags), use `--tag-pattern [regex]`:
+By default, `auto-changelog` looks for valid semver tags to build a list of releases. If you are using another format (or want to include all tags), use `--tag-pattern <regex>`:
 
 ```bash
 # When all versions are tagged like build-12345
@@ -325,11 +325,11 @@ auto-changelog --tag-pattern 'build-\d+'
 auto-changelog --tag-pattern .+
 ```
 
-Including tags using this method does not guarantee correct tag order, however, since the sorting compares semver versions rather than their date or alphabetical order. For proper custom tag order, please refer to the [Tag parsing](#tag-parsing) section. Note, if a tag can be properly coerced into a valid semver string via the parsing options, the `--tag-pattern` is no longer needed.
+Including tags using this method does not guarantee correct tag order, however, since tags that are not valid semver versions are sorted as strings, rather than by date or numerically (so `build-9` is listed as newer than `build-10`). For proper custom tag order, please refer to the [Tag parsing](#tag-parsing) section. Note, if a tag can be properly coerced into a valid semver string via the parsing options, the `--tag-pattern` is no longer needed.
 
 #### Tag parsing
 
-If you have an unconventional tagging pattern, you can provide a capture pattern and a replacement string through the `--tag-parser-pattern [regex]` and `--tag-parser-replacement [string]` options.
+If you have an unconventional tagging pattern, you can provide a capture pattern and a replacement string through the `--tag-parser-pattern <regex>` and `--tag-parser-replacement <string>` options.
 
 ```bash
 # When all versions are tagged like "my-package@1.2 build123"
@@ -420,7 +420,7 @@ My custom changelog template. Don’t worry about indentation here; it is automa
     - A merge has a {{message}}, an {{id}} and a {{href}} to the PR.
   {{/each}}
   {{#each fixes}}
-    - Each fix has a {{commit}} with a {{commit.subject}}, an {{id}} and a {{href}} to the fixed issue.
+    - Each fix has a {{commit}} with a {{commit.subject}}, and its {{fixes}}, each with an {{id}} and a {{href}} to the fixed issue.
   {{/each}}
   {{#each commits}}
     - Commits have a {{shorthash}}, a {{subject}} and a {{href}}, {{author}} amongst other things.
