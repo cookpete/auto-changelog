@@ -514,6 +514,8 @@ module.exports = function (Handlebars) {
 Now you can use {{custom}}
 ```
 
+The setup file can also be an ES module, like `setup.mjs`, with the function as its default export (`export default function (Handlebars) { … }`).
+
 ### FAQ
 
 #### What’s a changelog?

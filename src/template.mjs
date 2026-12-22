@@ -116,7 +116,9 @@ async function compileTemplate(releases, options) {
 	const { template, handlebarsSetup } = options;
 	if (handlebarsSetup) {
 		const path = (/^\//).test(handlebarsSetup) ? handlebarsSetup : join(process.cwd(), handlebarsSetup);
-		const setup = require(path);
+		const exported = require(path);
+		// `require` of an ES module gives its namespace, so its default export is the setup function.
+		const setup = typeof exported === 'function' ? exported : exported?.default;
 		if (typeof setup === 'function') {
 			setup(Handlebars);
 		}

@@ -75,6 +75,16 @@ test('compileTemplate: supports handlebarsSetup option', async (t) => {
 	);
 });
 
+test('compileTemplate: supports a handlebarsSetup ES module, through its default export', async (t) => {
+	t.equal(
+		await compileTemplate(releases, {
+			template: join(import.meta.dirname, 'data', 'template-esm-setup.hbs'),
+			handlebarsSetup: './test/data/handlebars-setup.mjs',
+		}),
+		'registered by an ES module\n',
+	);
+});
+
 test('compileTemplate: requires a handlebarsSetup file by absolute path, even when it exports no function', async (t) => {
 	t.equal(
 		await compileTemplate(releases, {
