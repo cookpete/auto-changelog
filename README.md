@@ -530,7 +530,7 @@ The command parses your git commit history and generates a changelog based on ta
 
 Because keeping a changelog can be tedious and difficult to get right. If you don’t have the patience for a hand-crafted, bespoke changelog then this makes keeping one rather easy. It also can be [automated if you’re feeling extra lazy](#what-you-might-do-if-youre-clever).
 
-[package-url]: https://npmjs.org/package/auto-changelog
+[package-url]: https://npmjs.com/package/auto-changelog
 [npm-version-svg]: https://versionbadg.es/cookpete/auto-changelog.svg
 [npm-badge-png]: https://nodei.co/npm/auto-changelog.png?downloads=true&stars=true
 [license-image]: https://img.shields.io/npm/l/auto-changelog.svg
