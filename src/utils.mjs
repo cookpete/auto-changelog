@@ -119,7 +119,8 @@ async function readJson(path, overrides) {
 	}
 	const contents = await readFile(path, overrides);
 	try {
-		return JSON.parse(contents);
+		// Editors and tools on Windows write a byte order mark, which npm accepts in `package.json`.
+		return JSON.parse(contents.replace(/^\uFEFF/, ''));
 	} catch (e) {
 		throw new SyntaxError(`Invalid JSON in ${path}: ${e.message}`, { cause: e });
 	}

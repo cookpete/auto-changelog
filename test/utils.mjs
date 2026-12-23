@@ -150,3 +150,11 @@ test('readJson: names the file when its JSON is invalid', async (t) => {
 		},
 	);
 });
+
+test('readJson: ignores a byte order mark', async (t) => {
+	const fs = {
+		readFile: (path, type, cb) => cb(null, '\uFEFF{"abc":123}'),
+		access: (path, cb) => cb(null),
+	};
+	t.deepEqual(await readJson('package.json', { fs }), { abc: 123 });
+});
