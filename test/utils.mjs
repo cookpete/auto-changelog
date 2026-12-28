@@ -65,6 +65,11 @@ test('cmd: separates arguments by any whitespace', async (t) => {
 	t.equal(await cmd('  node   -p\t1+1 '), '2\n');
 });
 
+test('cmd: keeps a character that arrives in two chunks whole', async (t) => {
+	// `€` is the three bytes e2 82 ac, written in separate chunks
+	t.equal(await cmd('node -e process.stdout.write(Buffer.from([0xe2,0x82]));setTimeout(()=>process.stdout.write(Buffer.from([0xac])),100)'), '€');
+});
+
 test('cmd: rejects when the command fails, with what it wrote to stderr', async (t) => {
 	try {
 		await cmd('node -e process.stderr.write("broken");process.exit(2)');
