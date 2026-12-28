@@ -8,14 +8,18 @@ function cmd(string, onProgress) {
 		let data = '';
 		let errors = '';
 
-		child.stdout.on('data', (buffer) => {
-			data += buffer.toString();
+		// Decode as a stream, so a character split across two chunks stays whole.
+		child.stdout.setEncoding('utf8');
+		child.stderr.setEncoding('utf8');
+
+		child.stdout.on('data', (chunk) => {
+			data += chunk;
 			if (onProgress) {
 				onProgress(data.length);
 			}
 		});
-		child.stderr.on('data', (buffer) => {
-			errors += buffer.toString();
+		child.stderr.on('data', (chunk) => {
+			errors += chunk;
 		});
 		child.on('error', reject);
 		child.on('close', (code) => {
